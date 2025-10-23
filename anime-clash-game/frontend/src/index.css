@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white font-anime;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .card-glow {
+    @apply shadow-lg shadow-purple-500/25;
+  }
+
+  .card-glow:hover {
+    @apply shadow-xl shadow-purple-500/40;
+  }
+
+  .battle-field {
+    @apply bg-gradient-to-b from-slate-800 to-slate-900;
+  }
+
+  .character-card {
+    @apply bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-4 transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+
+  .character-card:hover {
+    @apply border-purple-500 shadow-purple-500/25;
+  }
+
+  .rarity-common {
+    @apply border-gray-500 text-gray-300;
+  }
+
+  .rarity-rare {
+    @apply border-blue-500 text-blue-300;
+  }
+
+  .rarity-epic {
+    @apply border-purple-500 text-purple-300;
+  }
+
+  .rarity-legendary {
+    @apply border-yellow-500 text-yellow-300;
+  }
+
+  .rarity-mythic {
+    @apply border-red-500 text-red-300;
+  }
+
+  .elixir-bar {
+    @apply bg-gradient-to-r from-purple-600 to-purple-800 rounded-full h-2 transition-all duration-300;
+  }
+
+  .health-bar {
+    @apply bg-gradient-to-r from-green-600 to-green-800 rounded-full h-1 transition-all duration-300;
+  }
+
+  .damage-number {
+    @apply absolute text-red-500 font-bold text-lg pointer-events-none animate-ping;
+  }
+
+  .heal-number {
+    @apply absolute text-green-500 font-bold text-lg pointer-events-none animate-ping;
+  }
+
+  .battle-shake {
+    @apply animate-battle-shake;
+  }
+
+  .card-hover {
+    @apply animate-card-hover;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .bg-anime-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .bg-battle-field {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-purple-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-purple-500;
+}
+
+/* Loading animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Character card animations */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 0.3s ease-out;
+}
+
+/* Battle effects */
+@keyframes damage-flash {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.3); }
+  100% { background-color: transparent; }
+}
+
+.animate-damage-flash {
+  animation: damage-flash 0.3s ease-in-out;
+}
+
+@keyframes heal-flash {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(16, 185, 129, 0.3); }
+  100% { background-color: transparent; }
+}
+
+.animate-heal-flash {
+  animation: heal-flash 0.3s ease-in-out;
+}
+
+/* Elixir generation animation */
+@keyframes elixir-drip {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-elixir-drip {
+  animation: elixir-drip 0.5s ease-out;
+}
